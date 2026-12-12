@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.profileTitle">My Profile — JobTrack Assistant</title>
+  <meta name="description" content="Your JobTrack Assistant profile: education, experience and resume." />
+  <meta name="theme-color" content="#7c6cf2" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>try{var l=localStorage.getItem("jt_lang");if(l==="th")document.documentElement.lang="th";}catch(e){}</script>
+</head>
+<body class="page-profile">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- ============ NAVBAR (same as home, links point back to index.html) ============ -->
+  <header class="navbar scrolled" id="navbar">
+    <nav class="container nav-inner" aria-label="Primary">
+      <a href="index.html#home" class="brand" aria-label="JobTrack Assistant home">
+        <img src="assets/favicon.svg" alt="" width="32" height="32" />
+        <span>JobTrack<span class="brand-accent"> Assistant</span></span>
+      </a>
+
+      <ul class="nav-links" id="navMenu">
+        <li><a href="index.html#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="index.html#details" class="nav-link" data-i18n="nav.details">Details</a></li>
+        <li><a href="index.html#pros" class="nav-link" data-i18n="nav.pros">Pros</a></li>
+        <li><a href="index.html#cons" class="nav-link" data-i18n="nav.cons">Cons</a></li>
+        <li><a href="index.html#review" class="nav-link" data-i18n="nav.review">Review</a></li>
+        <li><a href="index.html#how" class="nav-link" data-i18n="nav.how">How to Use</a></li>
+        <li><a href="index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        <li class="nav-cta-item"><a href="index.html#review" class="btn btn-primary btn-sm" data-i18n="nav.demo">Try the demo</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="th" aria-pressed="false" lang="th">TH</button>
+        </div>
+        <div class="account-slot" id="accountSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="profile-page">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+    </div>
+
+    <!-- ============ SIGNED OUT ============ -->
+    <section class="container profile-guest" id="profileGuest" hidden>
+      <div class="card guest-card">
+        <span class="guest-icon" aria-hidden="true">👤</span>
+        <h1 data-i18n="pf.guestTitle">Sign in to view your profile</h1>
+        <p data-i18n="pf.guestText">Your profile, education details and resume live here. Sign in or create a free account with your university email.</p>
+        <div class="guest-actions">
+          <button type="button" class="btn btn-primary" data-auth-open="signin" data-i18n="auth.signin">Sign in</button>
+          <button type="button" class="btn btn-ghost" data-auth-open="signup" data-i18n="auth.signup">Sign up</button>
+        </div>
+        <a href="index.html" class="back-link" data-i18n="pf.backHome">← Back to home</a>
+      </div>
+    </section>
+
+    <!-- ============ SIGNED IN ============ -->
+    <section class="container profile-app" id="profileApp" hidden>
+      <header class="profile-header">
+        <div>
+          <span class="eyebrow" data-i18n="pf.eyebrow">My Profile</span>
+          <h1 id="pfHello">Hello 👋</h1>
+          <p class="lead" data-i18n="pf.lead">Keep your profile up to date so it's ready whenever recruiters ask.</p>
+        </div>
+        <div class="profile-header-actions">
+          <button type="button" class="btn btn-primary" id="editBtn" data-i18n="pf.edit">Edit profile</button>
+        </div>
+      </header>
+
+      <div class="profile-grid">
+        <!-- Summary card -->
+        <aside class="card profile-card" aria-labelledby="pcName">
+          <div class="pc-photo" id="pcPhoto"></div>
+          <h2 id="pcName">—</h2>
+          <p class="pc-email" id="pcEmail"></p>
+          <div class="pc-badges" id="pcBadges"></div>
+          <dl class="pc-facts">
+            <div><dt data-i18n="pf.age">Age</dt><dd id="pcAge">—</dd></div>
+            <div><dt>GPA</dt><dd id="pcGpa">—</dd></div>
+          </dl>
+          <div class="completeness">
+            <div class="completeness-head">
+              <span data-i18n="pf.completeness">Profile completeness</span>
+              <b id="pcCompleteText">0%</b>
+            </div>
+            <div class="completeness-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pcCompleteBar"
+                 aria-label="Profile completeness" data-i18n-attr="aria-label:pf.completeness"><span></span></div>
+          </div>
+          <p class="pc-since" id="pcSince"></p>
+          <div class="pc-actions">
+            <button type="button" class="btn btn-ghost btn-sm btn-block" data-signout data-i18n="auth.signout">Sign out</button>
+            <button type="button" class="link-btn link-danger" id="deleteAccount" data-i18n="pf.deleteAccount">Delete demo account</button>
+          </div>
+        </aside>
+
+        <div class="profile-main">
+          <!-- ---------- VIEW MODE ---------- -->
+          <div id="profileView" class="profile-view">
+            <article class="card pv-section">
+              <h3 data-i18n="pf.about">About me</h3>
+              <p id="pvIntro" class="pv-intro"></p>
+            </article>
+
+            <article class="card pv-section">
+              <h3 data-i18n="pf.personal">Personal information</h3>
+              <dl class="pv-list">
+                <div><dt data-i18n="pf.fullName">Full name</dt><dd id="pvName"></dd></div>
+                <div><dt data-i18n="pf.email">University email</dt><dd id="pvEmail"></dd></div>
+                <div><dt data-i18n="pf.dob">Date of birth</dt><dd id="pvDob"></dd></div>
+                <div><dt data-i18n="pf.age">Age</dt><dd id="pvAge"></dd></div>
+              </dl>
+            </article>
+
+            <article class="card pv-section">
+              <h3 data-i18n="pf.education">Education</h3>
+              <dl class="pv-list">
+                <div><dt data-i18n="pf.university">University</dt><dd id="pvUniversity"></dd></div>
+                <div><dt data-i18n="pf.faculty">Faculty</dt><dd id="pvFaculty"></dd></div>
+                <div><dt data-i18n="pf.major">Major / program</dt><dd id="pvMajor"></dd></div>
+                <div><dt data-i18n="pf.degree">Degree</dt><dd id="pvDegree"></dd></div>
+                <div><dt data-i18n="pf.gradYear">Graduation year</dt><dd id="pvGradYear"></dd></div>
+                <div><dt data-i18n="pf.gpa">GPA</dt><dd id="pvGpa"></dd></div>
+              </dl>
+            </article>
+
+            <article class="card pv-section">
+              <h3 data-i18n="pf.experience">Work experience</h3>
+              <div id="pvExperience"></div>
+            </article>
+
+            <article class="card pv-section">
+              <h3 data-i18n="pf.resume">Resume (PDF)</h3>
+              <div id="pvResume"></div>
+            </article>
+          </div>
+
+          <!-- ---------- EDIT MODE ---------- -->
+          <form id="profileForm" class="profile-form" novalidate hidden>
+            <fieldset class="card pf-section">
+              <legend data-i18n="pf.photo">Profile photo</legend>
+              <div class="photo-edit">
+                <div class="pc-photo" id="pfPhotoPreview"></div>
+                <div>
+                  <div class="photo-buttons">
+                    <label class="btn btn-ghost btn-sm file-btn">
+                      <input type="file" id="pfPhoto" accept="image/jpeg,image/png,image/webp" />
+                      <span data-i18n="pf.uploadPhoto">Upload photo</span>
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="pfPhotoRemove" data-i18n="pf.removePhoto">Remove</button>
+                  </div>
+                  <small class="hint" data-i18n="pf.photoHint">JPG, PNG or WebP, up to 5 MB.</small>
+                  <small class="error" id="pfPhotoError" aria-live="polite"></small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="card pf-section">
+              <legend data-i18n="pf.personal">Personal information</legend>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="pfName" data-i18n="pf.fullName">Full name</label>
+                  <input id="pfName" name="fullName" type="text" autocomplete="name" maxlength="80" required />
+                  <small class="error" aria-live="polite"></small>
+                </div>
+                <div class="field span-2">
+                  <label for="pfEmail" data-i18n="pf.email">University email</label>
+                  <input id="pfEmail" type="email" readonly aria-describedby="pfEmailNote" />
+                  <small class="hint" id="pfEmailNote" data-i18n="pf.emailNote">Your sign-in email can't be changed.</small>
+                </div>
+                <div class="field">
+                  <label for="pfDob" data-i18n="pf.dob">Date of birth</label>
+                  <input id="pfDob" name="dob" type="date" autocomplete="bday" />
+                  <small class="error" aria-live="polite"></small>
+                </div>
+                <div class="field">
+                  <label for="pfAge" data-i18n="pf.age">Age</label>
+                  <output id="pfAge" class="readonly-box" for="pfDob">—</output>
+                  <small class="hint" data-i18n="pf.ageAuto">Calculated automatically from your date of birth</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="card pf-section">
+              <legend data-i18n="pf.education">Education</legend>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="pfUniversity" data-i18n="pf.university">University</label>
+                  <input id="pfUniversity" name="university" type="text" maxlength="120" autocomplete="organization" />
+                </div>
+                <div class="field">
+                  <label for="pfFaculty" data-i18n="pf.faculty">Faculty</label>
+                  <input id="pfFaculty" name="faculty" type="text" maxlength="100" placeholder="e.g. Faculty of Engineering" data-i18n-attr="placeholder:pf.facultyPh" />
+                </div>
+                <div class="field">
+                  <label for="pfMajor" data-i18n="pf.major">Major / program</label>
+                  <input id="pfMajor" name="major" type="text" maxlength="100" placeholder="e.g. Computer Engineering" data-i18n-attr="placeholder:pf.majorPh" />
+                </div>
+                <div class="field">
+                  <label for="pfDegree" data-i18n="pf.degree">Degree</label>
+                  <select id="pfDegree" name="degree">
+                    <option value="" data-i18n="pf.deg.none">Select…</option>
+                    <option value="diploma" data-i18n="pf.deg.diploma">Diploma</option>
+                    <option value="bachelor" data-i18n="pf.deg.bachelor">Bachelor's degree</option>
+                    <option value="master" data-i18n="pf.deg.master">Master's degree</option>
+                    <option value="doctorate" data-i18n="pf.deg.doctorate">Doctorate</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pfGradYear" data-i18n="pf.gradYear">Graduation year</label>
+                  <input id="pfGradYear" name="gradYear" type="number" inputmode="numeric" min="1990" max="2040" step="1" placeholder="2027" />
+                  <small class="error" aria-live="polite"></small>
+                </div>
+                <div class="field">
+                  <label for="pfGpa" data-i18n="pf.gpa">GPA</label>
+                  <input id="pfGpa" name="gpa" type="number" inputmode="decimal" min="0" max="4" step="0.01" placeholder="3.25" />
+                  <small class="hint" data-i18n="pf.gpaHint">Between 0.00 and 4.00</small>
+                  <small class="error" aria-live="polite"></small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="card pf-section">
+              <legend data-i18n="pf.experience">Work experience</legend>
+              <div id="expList" class="exp-list"></div>
+              <p class="exp-empty" id="expEmpty"></p>
+              <button type="button" class="btn btn-ghost btn-sm" id="addExp" data-i18n="pf.addExp">+ Add experience</button>
+            </fieldset>
+
+            <fieldset class="card pf-section">
+              <legend data-i18n="pf.intro">Self-introduction</legend>
+              <div class="field">
+                <label for="pfIntro" class="sr-only" data-i18n="pf.intro">Self-introduction</label>
+                <textarea id="pfIntro" name="intro" rows="5" maxlength="600"
+                  placeholder="Tell recruiters who you are, what you're good at and what you're looking for."
+                  data-i18n-attr="placeholder:pf.introPh"></textarea>
+                <small class="char-count" id="introCount" aria-live="polite">0 / 600</small>
+                <small class="error" aria-live="polite"></small>
+              </div>
+            </fieldset>
+
+            <fieldset class="card pf-section">
+              <legend data-i18n="pf.resume">Resume (PDF)</legend>
+              <div id="pfResumeStatus"></div>
+              <div class="photo-buttons">
+                <label class="btn btn-ghost btn-sm file-btn">
+                  <input type="file" id="pfResume" accept="application/pdf,.pdf" />
+                  <span data-i18n="pf.chooseResume">Choose PDF</span>
+                </label>
+              </div>
+              <small class="hint" data-i18n="pf.resumeHint">PDF only, up to 5 MB. Stored only in this browser.</small>
+              <small class="error" id="pfResumeError" aria-live="polite"></small>
+            </fieldset>
+
+            <p class="privacy-note">🔒 <span data-i18n="pf.privacy">Demo: your profile, photo and resume are saved only in this browser. Passwords and national ID numbers are never stored.</span></p>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelEdit" data-i18n="pf.cancel">Cancel</button>
+              <button type="submit" class="btn btn-primary" data-i18n="pf.save">Save changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="index.html#home" class="brand">
+        <img src="assets/favicon.svg" alt="" width="28" height="28" />
+        <span>JobTrack<span class="brand-accent"> Assistant</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="index.html#details" data-i18n="nav.details">Details</a>
+        <a href="index.html#pros" data-i18n="nav.pros">Pros</a>
+        <a href="index.html#cons" data-i18n="nav.cons">Cons</a>
+        <a href="index.html#review" data-i18n="nav.review">Review</a>
+        <a href="index.html#how" data-i18n="nav.how">How to Use</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        <a href="profile.html" data-i18n="nav.profile">My Profile</a>
+      </nav>
+      <p>© <span class="js-year"></span> JobTrack Assistant. <span data-i18n="footer.note">Sample data shown is illustrative.</span></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" data-i18n-attr="aria-label:a11y.top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">JobTrack Assistant — Track applications. Spend smarter.</title>
+  <meta name="description" content="JobTrack Assistant helps students and fresh graduates track job applications and measure the cost-effectiveness of their job search." />
+  <meta name="theme-color" content="#7c6cf2" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JobTrack Assistant" />
+  <meta property="og:description" content="Track every application and see what your job search really costs." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Apply the saved language before first paint to avoid a flash of English -->
+  <script>try{var l=localStorage.getItem("jt_lang");if(l==="th")document.documentElement.lang="th";}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Primary">
+      <a href="#home" class="brand" aria-label="JobTrack Assistant home">
+        <img src="assets/favicon.svg" alt="" width="32" height="32" />
+        <span>JobTrack<span class="brand-accent"> Assistant</span></span>
+      </a>
+
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#home" class="nav-link active" data-i18n="nav.home">Home</a></li>
+        <li><a href="#details" class="nav-link" data-i18n="nav.details">Details</a></li>
+        <li><a href="#pros" class="nav-link" data-i18n="nav.pros">Pros</a></li>
+        <li><a href="#cons" class="nav-link" data-i18n="nav.cons">Cons</a></li>
+        <li><a href="#review" class="nav-link" data-i18n="nav.review">Review</a></li>
+        <li><a href="#how" class="nav-link" data-i18n="nav.how">How to Use</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        <li class="nav-cta-item"><a href="#review" class="btn btn-primary btn-sm" data-i18n="nav.demo">Try the demo</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="th" aria-pressed="false" lang="th">TH</button>
+        </div>
+        <div class="account-slot" id="accountSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HOME / HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Built for students &amp; fresh graduates</span></span>
+          <h1 data-i18n="hero.title">Your job search,<br /><span class="gradient-text">organized &amp; measured.</span></h1>
+          <p class="lead" data-i18n="hero.lead">
+            JobTrack Assistant keeps every application, interview and follow-up in one calm place —
+            and shows you exactly what your search costs in time and money, so you can focus on
+            what actually gets you hired.
+          </p>
+          <div class="hero-actions">
+            <a href="#review" class="btn btn-primary" data-i18n="hero.cta1">See the dashboard</a>
+            <a href="#how" class="btn btn-ghost" data-i18n="hero.cta2">How it works →</a>
+          </div>
+          <p class="hero-signup" data-auth-hide>
+            <span data-i18n="hero.signupLead">New here?</span>
+            <button type="button" class="link-btn" data-auth-open="signup" data-i18n="hero.signupBtn">Create a free account with your university email →</button>
+          </p>
+          <ul class="hero-trust">
+            <li><strong data-count="12000" data-suffix="+">0</strong><span data-i18n="hero.trust1">applications tracked</span></li>
+            <li><strong data-count="38" data-suffix="%">0</strong><span data-i18n="hero.trust2">lower cost per interview</span></li>
+            <li><strong data-count="4.8" data-decimals="1">0</strong><span data-i18n="hero.trust3">average rating</span></li>
+          </ul>
+        </div>
+
+        <!-- Mock app preview -->
+        <div class="hero-visual reveal" aria-label="Preview of the JobTrack Assistant dashboard" data-i18n-attr="aria-label:hero.previewAria">
+          <div class="mock-window">
+            <div class="mock-bar">
+              <span></span><span></span><span></span>
+              <p data-i18n="mock.title">jobtrack · My pipeline</p>
+            </div>
+            <div class="mock-body">
+              <div class="mock-stats">
+                <div><small data-i18n="mock.applied">Applied</small><b>24</b></div>
+                <div><small data-i18n="mock.interviews">Interviews</small><b>6</b></div>
+                <div><small data-i18n="mock.cpi">Cost / interview</small><b>$31</b></div>
+              </div>
+              <ul class="mock-list">
+                <li><span class="logo-chip" style="--c:#7c6cf2">NA</span><div><b>Junior Data Analyst</b><small>Northwind Analytics</small></div><span class="pill pill-interview" data-i18n="status.Interview">Interview</span></li>
+                <li><span class="logo-chip" style="--c:#5b9df5">BL</span><div><b>UX Design Intern</b><small>Brightpath Labs</small></div><span class="pill pill-applied" data-i18n="status.Applied">Applied</span></li>
+                <li><span class="logo-chip" style="--c:#36b3a0">GH</span><div><b>Marketing Associate</b><small>Greenhill Retail</small></div><span class="pill pill-offer" data-i18n="status.Offer">Offer</span></li>
+                <li><span class="logo-chip" style="--c:#e58fb6">CS</span><div><b>Software Engineer I</b><small>Cobalt Systems</small></div><span class="pill pill-screen" data-i18n="status.Screening">Screening</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="float-card float-card-1">
+            <span class="icon-bubble">🎯</span>
+            <div><small data-i18n="mock.rate">Interview rate</small><b>25%</b></div>
+          </div>
+          <div class="float-card float-card-2">
+            <span class="icon-bubble">⏰</span>
+            <div><small data-i18n="mock.followup">Follow-up due</small><b data-i18n="mock.followupWhen">Brightpath · Fri</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DETAILS ============ -->
+    <section class="section" id="details">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow" data-i18n="details.eyebrow">Details</span>
+          <h2 data-i18n="details.title">One assistant for the whole job hunt</h2>
+          <p data-i18n="details.lead">Spreadsheets get messy and inboxes get buried. JobTrack Assistant replaces both with a
+            focused tracker that also does the maths on your effort.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card feature reveal">
+            <span class="feature-icon">📋</span>
+            <h3 data-i18n="f1.title">Application tracker</h3>
+            <p data-i18n="f1.text">Log company, role, source, deadline and status in seconds. Move cards from
+              <em>Applied</em> to <em>Offer</em> as things progress.</p>
+          </article>
+          <article class="card feature reveal">
+            <span class="feature-icon">💸</span>
+            <h3 data-i18n="f2.title">Cost-effectiveness calculator</h3>
+            <p data-i18n="f2.text">Record travel, printing, courses and premium job-board fees, plus hours spent.
+              See cost per application, per interview and per offer.</p>
+          </article>
+          <article class="card feature reveal">
+            <span class="feature-icon">📊</span>
+            <h3 data-i18n="f3.title">Insight dashboard</h3>
+            <p data-i18n="f3.text">Response rates by platform, weekly activity and pipeline health — so you know
+              which channels are worth your time.</p>
+          </article>
+          <article class="card feature reveal">
+            <span class="feature-icon">🔔</span>
+            <h3 data-i18n="f4.title">Smart reminders</h3>
+            <p data-i18n="f4.text">Gentle nudges for follow-ups, interview prep and application deadlines, timed
+              around your class schedule.</p>
+          </article>
+          <article class="card feature reveal">
+            <span class="feature-icon">📝</span>
+            <h3 data-i18n="f5.title">Notes &amp; documents</h3>
+            <p data-i18n="f5.text">Attach the CV version and cover letter you sent, plus interviewer names and
+              questions asked — ready for the next round.</p>
+          </article>
+          <article class="card feature reveal">
+            <span class="feature-icon">🎓</span>
+            <h3 data-i18n="f6.title">Student-first design</h3>
+            <p data-i18n="f6.text">Free core plan, internship &amp; graduate-scheme templates, and a clean interface
+              that works on a phone between lectures.</p>
+          </article>
+        </div>
+
+        <!-- Interactive feature tabs -->
+        <div class="tabs card reveal" id="detailTabs">
+          <div class="tab-list" role="tablist" aria-label="Product modules" data-i18n-attr="aria-label:tabs.aria">
+            <button role="tab" aria-selected="true" aria-controls="tab-track" id="t-track" class="tab active" data-i18n="tabs.track">Track</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-measure" id="t-measure" class="tab" tabindex="-1" data-i18n="tabs.measure">Measure</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-improve" id="t-improve" class="tab" tabindex="-1" data-i18n="tabs.improve">Improve</button>
+          </div>
+          <div class="tab-panel active" role="tabpanel" id="tab-track" aria-labelledby="t-track">
+            <div>
+              <h3 data-i18n="tabs.trackTitle">Everything in one pipeline</h3>
+              <p data-i18n="tabs.trackText">Each application becomes a card with status, dates, salary range and contact.
+                Filter by status or search by company in a single click.</p>
+              <ul class="check-list">
+                <li data-i18n="tabs.track1">Six clear stages: Applied → Screening → Interview → Offer / Rejected / Ghosted</li>
+                <li data-i18n="tabs.track2">Import roles straight from a job link</li>
+                <li data-i18n="tabs.track3">Deadline calendar view</li>
+              </ul>
+            </div>
+            <div class="tab-art" aria-hidden="true">
+              <div class="kanban">
+                <div><small data-i18n="status.Applied">Applied</small><i></i><i></i><i></i></div>
+                <div><small data-i18n="status.Interview">Interview</small><i></i><i></i></div>
+                <div><small data-i18n="status.Offer">Offer</small><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-measure" aria-labelledby="t-measure" hidden>
+            <div>
+              <h3 data-i18n="tabs.measureTitle">Know what your search costs</h3>
+              <p data-i18n="tabs.measureText">Money and time are both investments. JobTrack values your hours, adds your
+                expenses, and divides by real outcomes.</p>
+              <ul class="check-list">
+                <li data-i18n="tabs.measure1">Cost per application, interview and offer</li>
+                <li data-i18n="tabs.measure2">Hours-to-interview ratio</li>
+                <li data-i18n="tabs.measure3">Spend breakdown by category</li>
+              </ul>
+            </div>
+            <div class="tab-art" aria-hidden="true">
+              <div class="meter-art">
+                <span style="--w:82%" data-i18n="art.travel">Travel</span>
+                <span style="--w:54%" data-i18n="art.courses">Courses</span>
+                <span style="--w:36%" data-i18n="art.boards">Job boards</span>
+                <span style="--w:18%" data-i18n="art.printing">Printing</span>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-improve" aria-labelledby="t-improve" hidden>
+            <div>
+              <h3 data-i18n="tabs.improveTitle">Double down on what works</h3>
+              <p data-i18n="tabs.improveText">See which platforms and CV versions lead to interviews, and drop the channels
+                that drain your budget without results.</p>
+              <ul class="check-list">
+                <li data-i18n="tabs.improve1">Response rate by platform</li>
+                <li data-i18n="tabs.improve2">CV version A/B comparison</li>
+                <li data-i18n="tabs.improve3">Weekly progress summary</li>
+              </ul>
+            </div>
+            <div class="tab-art" aria-hidden="true">
+              <div class="spark-art">
+                <i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:64%"></i><i style="--h:80%"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROS ============ -->
+    <section class="section section-tint" id="pros">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-good" data-i18n="pros.eyebrow">Pros</span>
+          <h2 data-i18n="pros.title">Why students love it</h2>
+          <p data-i18n="pros.lead">Small habits, tracked consistently, make a big difference over a few months of applying.</p>
+        </header>
+
+        <div class="pros-grid">
+          <article class="card pro reveal">
+            <span class="pro-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3 data-i18n="p1.title">Nothing slips through the cracks</h3>
+              <p data-i18n="p1.text">Every deadline and follow-up lives in one place, with reminders before it's too late.</p>
+            </div>
+          </article>
+          <article class="card pro reveal">
+            <span class="pro-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3 data-i18n="p2.title">Real numbers, not guesses</h3>
+              <p data-i18n="p2.text">Cost-per-interview turns a stressful search into a measurable project you can improve.</p>
+            </div>
+          </article>
+          <article class="card pro reveal">
+            <span class="pro-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3 data-i18n="p3.title">Saves money on a student budget</h3>
+              <p data-i18n="p3.text">Spot expensive channels early — users cut their average spend per interview by over a third.</p>
+            </div>
+          </article>
+          <article class="card pro reveal">
+            <span class="pro-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3 data-i18n="p4.title">Less stress, more confidence</h3>
+              <p data-i18n="p4.text">Seeing progress — even rejections logged — makes the process feel manageable.</p>
+            </div>
+          </article>
+          <article class="card pro reveal">
+            <span class="pro-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3 data-i18n="p5.title">Free to start, easy to learn</h3>
+              <p data-i18n="p5.text">The core tracker is free forever, and most people log their first application in under two minutes.</p>
+            </div>
+          </article>
+          <article class="card pro reveal">
+            <span class="pro-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3 data-i18n="p6.title">Great for career advisors</h3>
+              <p data-i18n="p6.text">Export a clean summary to share with your university careers service or mentor.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONS ============ -->
+    <section class="section" id="cons">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-warn" data-i18n="cons.eyebrow">Cons</span>
+          <h2 data-i18n="cons.title">Honest limitations</h2>
+          <p data-i18n="cons.lead">No tool is perfect. Here is what JobTrack Assistant doesn't do (yet).</p>
+        </header>
+
+        <div class="cons-list">
+          <details class="card con reveal" open>
+            <summary>
+              <span class="con-mark" aria-hidden="true">!</span>
+              <span data-i18n="c1.title">Manual data entry is still needed</span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <p data-i18n="c1.text">Most applications must be logged by hand or via a job link. Automatic email syncing is on the roadmap but not available today.</p>
+          </details>
+          <details class="card con reveal">
+            <summary>
+              <span class="con-mark" aria-hidden="true">!</span>
+              <span data-i18n="c2.title">Insights depend on consistent use</span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <p data-i18n="c2.text">Cost and response statistics are only as accurate as what you record. Skipping entries skews your numbers.</p>
+          </details>
+          <details class="card con reveal">
+            <summary>
+              <span class="con-mark" aria-hidden="true">!</span>
+              <span data-i18n="c3.title">Advanced analytics are in the paid plan</span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <p data-i18n="c3.text">CV A/B comparison, unlimited exports and calendar sync require JobTrack Plus ($3.99/month, with a student discount).</p>
+          </details>
+          <details class="card con reveal">
+            <summary>
+              <span class="con-mark" aria-hidden="true">!</span>
+              <span data-i18n="c4.title">It doesn't find jobs for you</span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <p data-i18n="c4.text">JobTrack is a tracker and analyst, not a job board. You'll still search on LinkedIn, company sites and campus portals.</p>
+          </details>
+          <details class="card con reveal">
+            <summary>
+              <span class="con-mark" aria-hidden="true">!</span>
+              <span data-i18n="c5.title">Limited offline support</span>
+              <span class="chev" aria-hidden="true"></span>
+            </summary>
+            <p data-i18n="c5.text">You can view recent data offline, but adding and syncing applications requires an internet connection.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEW / DASHBOARD ============ -->
+    <section class="section section-tint" id="review">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow" data-i18n="review.eyebrow">Review</span>
+          <h2 data-i18n="review.title">A look inside the dashboard</h2>
+          <p data-i18n="review.lead">Sample data from a final-year student's three-month search. Filter the table, then try the
+            cost calculator with your own numbers.</p>
+        </header>
+
+        <!-- KPI tiles -->
+        <div class="kpi-grid reveal" id="kpiGrid" aria-live="polite"></div>
+
+        <div class="dash-grid">
+          <!-- Charts -->
+          <article class="card chart-card reveal">
+            <header class="chart-head">
+              <h3 data-i18n="chart1.title">Applications by status</h3>
+              <small data-i18n="chart1.sub">Count of 16 applications, Sep–Nov 2026</small>
+            </header>
+            <div class="hbar-chart" id="statusChart" role="img" aria-label="Horizontal bar chart of applications by status" data-i18n-attr="aria-label:chart1.aria"></div>
+          </article>
+
+          <article class="card chart-card reveal">
+            <header class="chart-head">
+              <h3 data-i18n="chart2.title">Interview rate by platform</h3>
+              <small data-i18n="chart2.sub">Interviews ÷ applications, per source</small>
+            </header>
+            <div class="hbar-chart" id="platformChart" role="img" aria-label="Horizontal bar chart of interview rate by platform" data-i18n-attr="aria-label:chart2.aria"></div>
+          </article>
+        </div>
+
+        <!-- Applications table -->
+        <article class="card table-card reveal">
+          <div class="table-toolbar">
+            <h3 data-i18n="table.title">Application log</h3>
+            <div class="toolbar-controls">
+              <label class="search">
+                <span class="sr-only" data-i18n="table.searchLabel">Search applications</span>
+                <input type="search" id="tableSearch" placeholder="Search company or role…" data-i18n-attr="placeholder:table.searchPh" />
+              </label>
+              <div class="chip-group" id="statusFilters" role="group" aria-label="Filter by status" data-i18n-attr="aria-label:table.filterAria"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="app-table">
+              <thead>
+                <tr>
+                  <th scope="col"><button class="sort-btn" data-sort="company" data-i18n="table.company">Company</button></th>
+                  <th scope="col"><button class="sort-btn" data-sort="role" data-i18n="table.role">Role</button></th>
+                  <th scope="col"><button class="sort-btn" data-sort="date" data-i18n="table.date">Applied</button></th>
+                  <th scope="col"><button class="sort-btn" data-sort="platform" data-i18n="table.platform">Platform</button></th>
+                  <th scope="col"><button class="sort-btn" data-sort="cost" data-i18n="table.cost">Cost</button></th>
+                  <th scope="col"><button class="sort-btn" data-sort="status" data-i18n="table.status">Status</button></th>
+                </tr>
+              </thead>
+              <tbody id="appTableBody"></tbody>
+            </table>
+            <p class="empty-state" id="emptyState" hidden data-i18n="table.empty">No applications match your filters.</p>
+          </div>
+          <p class="table-foot" id="tableFoot"></p>
+        </article>
+
+        <!-- Cost calculator -->
+        <article class="card calc-card reveal" id="calculator">
+          <div class="calc-intro">
+            <h3 data-i18n="calc.title">Cost-effectiveness calculator</h3>
+            <p data-i18n="calc.lead">Adjust the sliders to see what your own search costs. Your time is counted too —
+              set an hourly value (for example, what you'd earn at a part-time job).</p>
+            <button class="btn btn-ghost btn-sm" id="calcReset" type="button" data-i18n="calc.reset">Reset to sample data</button>
+          </div>
+          <form class="calc-form" id="calcForm" onsubmit="return false">
+            <div class="field">
+              <label for="cApps"><span data-i18n="calc.apps">Applications sent</span> <output id="oApps"></output></label>
+              <input type="range" id="cApps" min="1" max="100" value="16" />
+            </div>
+            <div class="field">
+              <label for="cInterviews"><span data-i18n="calc.interviews">Interviews received</span> <output id="oInterviews"></output></label>
+              <input type="range" id="cInterviews" min="0" max="40" value="5" />
+            </div>
+            <div class="field">
+              <label for="cOffers"><span data-i18n="calc.offers">Offers received</span> <output id="oOffers"></output></label>
+              <input type="range" id="cOffers" min="0" max="10" value="1" />
+            </div>
+            <div class="field">
+              <label for="cSpend"><span data-i18n="calc.spend">Money spent ($)</span> <output id="oSpend"></output></label>
+              <input type="range" id="cSpend" min="0" max="1000" step="1" value="156" />
+            </div>
+            <div class="field">
+              <label for="cHours"><span data-i18n="calc.hours">Hours spent</span> <output id="oHours"></output></label>
+              <input type="range" id="cHours" min="0" max="200" value="42" />
+            </div>
+            <div class="field">
+              <label for="cRate"><span data-i18n="calc.rate">Value of your hour ($)</span> <output id="oRate"></output></label>
+              <input type="range" id="cRate" min="0" max="40" step="0.5" value="8" />
+            </div>
+          </form>
+          <div class="calc-results" aria-live="polite">
+            <div class="result"><small data-i18n="calc.rTotal">Total investment</small><b id="rTotal">—</b></div>
+            <div class="result"><small data-i18n="calc.rPerApp">Cost / application</small><b id="rPerApp">—</b></div>
+            <div class="result"><small data-i18n="calc.rPerInterview">Cost / interview</small><b id="rPerInterview">—</b></div>
+            <div class="result"><small data-i18n="calc.rPerOffer">Cost / offer</small><b id="rPerOffer">—</b></div>
+            <div class="result"><small data-i18n="calc.rRate">Interview rate</small><b id="rRate">—</b></div>
+            <div class="result result-score">
+              <small data-i18n="calc.rScore">Efficiency</small>
+              <b id="rScore">—</b>
+              <span class="score-note" id="rNote"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- User reviews -->
+        <div class="reviews reveal">
+          <div class="reviews-head">
+            <h3 data-i18n="reviews.title">What users say</h3>
+            <div class="rating-summary">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <b>4.8</b><small data-i18n="reviews.count">from 1,240 student reviews</small>
+            </div>
+          </div>
+
+          <div class="carousel" id="reviewCarousel" aria-roledescription="carousel" aria-label="User reviews" data-i18n-attr="aria-label:reviews.aria">
+            <div class="carousel-track" id="carouselTrack"></div>
+            <div class="carousel-controls">
+              <button class="icon-btn" id="prevReview" aria-label="Previous review" data-i18n-attr="aria-label:reviews.prev">←</button>
+              <div class="dots" id="carouselDots" role="tablist" aria-label="Choose review" data-i18n-attr="aria-label:reviews.choose"></div>
+              <button class="icon-btn" id="nextReview" aria-label="Next review" data-i18n-attr="aria-label:reviews.next">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO USE ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow" data-i18n="how.eyebrow">How to Use</span>
+          <h2 data-i18n="how.title">Up and running in four steps</h2>
+          <p data-i18n="how.lead">From sign-up to your first insight in about ten minutes.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="card step reveal">
+            <span class="step-num">1</span>
+            <h3 data-i18n="s1.title">Create your profile</h3>
+            <p data-i18n="s1.text">Sign up with your university email, choose your target roles and set your weekly application goal.</p>
+          </li>
+          <li class="card step reveal">
+            <span class="step-num">2</span>
+            <h3 data-i18n="s2.title">Add applications</h3>
+            <p data-i18n="s2.text">Paste a job link or fill in company, role, platform and deadline. Attach the CV you used.</p>
+          </li>
+          <li class="card step reveal">
+            <span class="step-num">3</span>
+            <h3 data-i18n="s3.title">Log costs &amp; time</h3>
+            <p data-i18n="s3.text">Add expenses like travel to interviews or a certification course, and the hours you spent preparing.</p>
+          </li>
+          <li class="card step reveal">
+            <span class="step-num">4</span>
+            <h3 data-i18n="s4.title">Review &amp; improve</h3>
+            <p data-i18n="s4.text">Check your dashboard weekly. Update statuses, follow reminders and focus on the channels that convert.</p>
+          </li>
+        </ol>
+
+        <div class="faq reveal">
+          <h3 data-i18n="faq.title">Frequently asked questions</h3>
+          <details class="faq-item">
+            <summary><span data-i18n="faq1.q">Is JobTrack Assistant free?</span><span class="chev" aria-hidden="true"></span></summary>
+            <p data-i18n="faq1.a">Yes. The tracker, reminders and basic cost calculator are free. JobTrack Plus adds advanced analytics for $3.99/month, or $1.99 with a valid student email.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq2.q">How is "cost per interview" calculated?</span><span class="chev" aria-hidden="true"></span></summary>
+            <p data-i18n="faq2.a">We add your recorded expenses to your hours multiplied by your chosen hourly value, then divide by the number of interviews you received.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq3.q">Is my data private?</span><span class="chev" aria-hidden="true"></span></summary>
+            <p data-i18n="faq3.a">Your data is yours. It's encrypted, never sold, and you can export or delete it at any time.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq4.q">Does it work on my phone?</span><span class="chev" aria-hidden="true"></span></summary>
+            <p data-i18n="faq4.a">Yes — JobTrack Assistant is fully responsive and works in any modern mobile browser.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq5.q">Which email can I sign up with?</span><span class="chev" aria-hidden="true"></span></summary>
+            <p data-i18n="faq5.a">Use your university email — for example <strong>65010001@kmitl.ac.th</strong>. Other academic addresses such as <strong>.ac.th</strong> and <strong>.edu</strong> also work.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow" data-i18n="contact.eyebrow">Contact</span>
+          <h2 data-i18n="contact.title">Questions? We'd love to help.</h2>
+          <p data-i18n="contact.lead">Whether you're a student, a careers advisor or a university partner, reach out and
+            we'll reply within one working day.</p>
+          <ul class="contact-list">
+            <li><span class="icon-bubble">✉️</span><div><small data-i18n="contact.email">Email</small><a href="mailto:hello@jobtrack-assistant.example">hello@jobtrack-assistant.example</a></div></li>
+            <li><span class="icon-bubble">📞</span><div><small data-i18n="contact.phone">Phone</small><a href="tel:+10000000000">+1 (000) 000-0000</a></div></li>
+            <li><span class="icon-bubble">📍</span><div><small data-i18n="contact.office">Office</small><span data-i18n="contact.officeVal">Innovation Hub, Campus Road</span></div></li>
+            <li><span class="icon-bubble">🕘</span><div><small data-i18n="contact.hours">Hours</small><span data-i18n="contact.hoursVal">Mon–Fri, 9:00–18:00</span></div></li>
+          </ul>
+        </div>
+
+        <form class="card contact-form reveal" id="contactForm" novalidate>
+          <h3 data-i18n="form.title">Send us a message</h3>
+          <div class="field">
+            <label for="name" data-i18n="form.name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="form.email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="topic" data-i18n="form.topic">I am a…</label>
+            <select id="topic" name="topic">
+              <option value="student" data-i18n="form.opt1">Student</option>
+              <option value="graduate" data-i18n="form.opt2">Fresh graduate</option>
+              <option value="advisor" data-i18n="form.opt3">Careers advisor</option>
+              <option value="partner" data-i18n="form.opt4">University partner</option>
+              <option value="other" data-i18n="form.opt5">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message" data-i18n="form.message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="form.send">Send message</button>
+          <p class="form-note" data-i18n="form.note">This is a demo form — messages aren't sent anywhere.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand">
+        <img src="assets/favicon.svg" alt="" width="28" height="28" />
+        <span>JobTrack<span class="brand-accent"> Assistant</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#details" data-i18n="nav.details">Details</a>
+        <a href="#pros" data-i18n="nav.pros">Pros</a>
+        <a href="#cons" data-i18n="nav.cons">Cons</a>
+        <a href="#review" data-i18n="nav.review">Review</a>
+        <a href="#how" data-i18n="nav.how">How to Use</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="profile.html" data-i18n="nav.profile">My Profile</a>
+      </nav>
+      <p>© <span class="js-year"></span> JobTrack Assistant. <span data-i18n="footer.note">Sample data shown is illustrative.</span></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" data-i18n-attr="aria-label:a11y.top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
